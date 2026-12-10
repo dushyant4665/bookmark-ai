@@ -32,13 +32,14 @@ export async function ingestBook(opts) {
     title,
     author,
     language,
-    provider = makeEmbeddingProvider(),
+    provider: suppliedProvider,
     skipEmbeddings = false,
     force = false,
     log = () => {},
   } = opts;
 
   if (!slug || !editionLabel || !file) throw new Error('INGEST_ARGS: --book, --edition and --file are required');
+  const provider = skipEmbeddings ? null : suppliedProvider ?? makeEmbeddingProvider();
 
   const job = jobId();
   const step = (n, extra = '') => log(`[${n}/${STEPS.length}] ${STEPS[n - 1]}${extra ? ' — ' + extra : ''}`);
